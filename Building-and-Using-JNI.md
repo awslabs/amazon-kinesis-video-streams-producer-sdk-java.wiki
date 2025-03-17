@@ -1,0 +1,60 @@
+Pre-built JNI libraries can be found in https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java/tree/master/src/main/resources/lib and https://github.com/aws-amplify/aws-sdk-android/tree/main/aws-android-sdk-kinesisvideo/src/main/jniLibs.
+
+Note that libraries are platform dependent. If your target machine uses a different CPU architecture than the pre-built JNI libraries, you will need to build it yourself. Follow the instructions below.
+
+## Building JNI
+
+The JNI source code exists in the repository:
+- https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp
+
+The JNI has dependencies:
+- [Java](https://docs.aws.amazon.com/corretto/)
+- [PIC](https://github.com/awslabs/amazon-kinesis-video-streams-pic)
+
+You will need to make sure you have the following installed on your system:
+- git
+- CMake
+- Make
+
+To build the JNI, assuming you have a compiler toolchain installed and set up (e.g. GCC or Clang), you can do:
+
+```sh
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git
+cd amazon-kinesis-video-streams-producer-sdk-cpp
+mkdir build
+cd build
+cmake .. -DBUILD_JNI_ONLY=ON
+make -j
+```
+
+> [!NOTE]
+> The BUILD_JNI_ONLY flag does not exist on Producer-CPP versions 3.4.2 and earlier. For that, you can do `cmake .. -DBUILD_DEPENDENCIES=OFF -DBUILD_JNI=ON`. You will need `log4cplus` installed for that since it builds both the CPP Producer code and the JNI.
+
+You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI`. If there are issues building the JNI, please create an issue in the repo where the JNI is located.
+
+For more information on how JNI works, see https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html.
+
+## Using JNI
+
+When running the samples or SDK, you will need to set `java.library.path` JVM option to the folder containing the JNI library so that the SDK can [load it](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/System.html#loadLibrary(java.lang.String)).
+
+Example:
+```sh
+java -classpath target/...-jar-with-dependencies.jar \
+  -Daws.accessKeyId=... \
+  -Daws.secretKey=... \
+  -Djava.library.path=$(pwd)/src/main/resources/lib/mac/ \
+  -Dkvs-stream=demo-stream \
+  -Dlog4j.configurationFile=log4j2.xml \
+  com.amazonaws.kinesisvideo.demoapp.DemoAppMain
+```
+
+## Troubleshooting
+
+### Unsatisfied link error
+
+Check the logs for any additional information. Things to double-check:
+1. The `java.library.path` should be set to the **folder** containing JNI, not pointing to the JNI library itself.
+2. Try using absolute file path
+
+The pre-built library might be for a different bit-ness (32 vs 64 bit). Refer to [Building JNI](#Building-JNI) for instructions to build the JNI on your system.
