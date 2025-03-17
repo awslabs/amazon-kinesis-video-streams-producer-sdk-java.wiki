@@ -8,7 +8,7 @@ The JNI source code exists in the repository:
 - https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp
 
 The JNI has dependencies:
-- [Java](https://docs.aws.amazon.com/corretto/)
+- [Java](https://docs.aws.amazon.com/corretto/) (please make sure JAVA_HOME path is set correctly!)
 - [PIC](https://github.com/awslabs/amazon-kinesis-video-streams-pic)
 
 You will need to make sure you have the following installed on your system:
