@@ -14,9 +14,10 @@ The JNI has dependencies:
 You will need to make sure you have the following installed on your system:
 - git
 - CMake
-- Make
+- A compiler toolchain (e.g. GCC, Clang, or MSVC)
 
-To build the JNI, assuming you have a compiler toolchain installed and set up (e.g. GCC or Clang), you can do:
+### Building on Linux/macOS
+If you have a compiler toolchain installed (e.g., GCC or Clang), build with:
 
 ```sh
 git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git
@@ -30,9 +31,28 @@ make -j
 > [!NOTE]
 > The BUILD_JNI_ONLY flag does not exist on Producer-CPP versions 3.4.2 and earlier. For that, you can do `cmake .. -DBUILD_DEPENDENCIES=OFF -DBUILD_JNI=ON`. You will need `log4cplus` installed for that since it builds both the CPP Producer code and the JNI.
 
-You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI`. If there are issues building the JNI, please create an issue in the repo where the JNI is located.
+You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI.extension`, where `extension` is either `dylib` on Mac or `so` on Linux.
 
-For more information on how JNI works, see https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html.
+### Building on Windows
+
+Open a Developer Command Prompt for Visual Studio and run the following commands:
+
+```sh
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git
+cd amazon-kinesis-video-streams-producer-sdk-cpp
+mkdir build
+cd build
+cmake .. -DBUILD_JNI_ONLY=ON -G "Visual Studio 17 2022"
+cmake --build . --config Release
+```
+
+The compiled JNI library `KinesisVideoProducerJNI.dll` will be in the `Release` directory, which will get created in your `build` directory.
+
+> [!NOTE]
+> If there are issues building the JNI, please create an issue in the repo where the JNI is located.
+
+> [!TIP]
+> For more information on how JNI works, see https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html.
 
 ## Using JNI
 
