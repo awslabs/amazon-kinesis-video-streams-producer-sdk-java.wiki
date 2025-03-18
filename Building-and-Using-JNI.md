@@ -38,13 +38,17 @@ You can find the output JNI in the `build` folder. It will be called `libKinesis
 Open a Developer Command Prompt for Visual Studio and run the following commands:
 
 ```sh
-git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git
-cd amazon-kinesis-video-streams-producer-sdk-cpp
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git producer
+mv producer C:/
+cd C:/producer
 mkdir build
 cd build
 cmake .. -DBUILD_JNI_ONLY=ON -G "Visual Studio 17 2022"
 cmake --build . --config Release
 ```
+
+> [!NOTE]
+> There is a file path length limit, so it is recommended to move the project to a short location such as `C:/`.
 
 The compiled JNI library `KinesisVideoProducerJNI.dll` will be in the `Release` directory, which will get created in your `build` directory.
 
