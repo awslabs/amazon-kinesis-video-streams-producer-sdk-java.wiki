@@ -75,6 +75,65 @@ java -classpath target/...-jar-with-dependencies.jar \
 
 ## Troubleshooting
 
+### Unable to find JNI error
+
+If you get an error like this:
+
+```log
+CMake Error at /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:227 (message):
+  Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 AWT)
+Call Stack (most recent call first):
+  /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:591 (_FPHSA_FAILURE_MESSAGE)
+  /opt/homebrew/share/cmake/Modules/FindJNI.cmake:590 (find_package_handle_standard_args)
+  CMakeLists.txt:204 (find_package)
+```
+
+Make sure that you have Java installed and `JAVA_HOME` is set correctly.
+
+```bash
+echo $JAVA_HOME
+ls $JAVA_HOME
+```
+```
+tree -L 1 $JAVA_HOME
+/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home
+├── ADDITIONAL_LICENSE_INFO
+├── ASSEMBLY_EXCEPTION
+├── bin
+├── commitId.txt
+├── conf
+├── include
+├── jmods
+├── legal
+├── lib
+├── LICENSE
+├── man
+├── README.md
+├── release
+└── version.txt
+```
+
+And, make sure that the JNI headers are installed.
+
+```bash
+tree $JAVA_HOME/include
+```
+```bash
+/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home/include
+├── classfile_constants.h
+├── darwin
+│   ├── jawt_md.h
+│   └── jni_md.h
+├── jawt.h
+├── jdwpTransport.h
+├── jni.h              # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+├── jvmti.h
+└── jvmticmlr.h
+```
+
+> [!CAUTION]
+> Perform a **Clean build** after changing the environment variables by deleting the `build` and `dependency` folder since some variables are cached by CMake.
+
 ### Unsatisfied link error
 
 Check the logs for any additional information. Things to double-check:
@@ -82,3 +141,20 @@ Check the logs for any additional information. Things to double-check:
 2. Try using absolute file path
 
 The pre-built library might be for a different bit-ness (32 vs 64 bit). Refer to [Building JNI](#Building-JNI) for instructions to build the JNI on your system.
+
+You can run the `file` utility on the library to verify if the file is compatible with your system.
+
+MacOS example:
+
+If you have a Mac with Intel chip, the JNI used should look like:
+
+```sh
+file libKinesisVideoProducerJNI.dylib
+libKinesisVideoProducerJNI.dylib: Mach-O 64-bit dynamically linked shared library x86_64
+```
+
+If you have a Mac with Apple Silicon chip, the JNI used should look like:
+```
+file libKinesisVideoProducerJNI.dylib
+libKinesisVideoProducerJNI.dylib: Mach-O 64-bit dynamically linked shared library arm64
+```
