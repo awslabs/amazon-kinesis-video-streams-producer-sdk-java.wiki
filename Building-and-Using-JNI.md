@@ -4,11 +4,8 @@ Note that libraries are platform dependent. If your target machine uses a differ
 
 ## Building JNI
 
-The JNI source code exists in the repository:
-- https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp
-
 The JNI has dependencies:
-- [Java](https://docs.aws.amazon.com/corretto/) (please make sure JAVA_HOME path is set correctly!)
+- [Java](https://docs.aws.amazon.com/corretto/) (please make sure `JAVA_HOME` path is set correctly!)
 - [PIC](https://github.com/awslabs/amazon-kinesis-video-streams-pic)
 
 You will need to make sure you have the following installed on your system:
@@ -20,16 +17,14 @@ You will need to make sure you have the following installed on your system:
 If you have a compiler toolchain installed (e.g., GCC or Clang), build with:
 
 ```sh
-git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git
-cd amazon-kinesis-video-streams-producer-sdk-cpp
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java
+cd amazon-kinesis-video-streams-producer-sdk-java
+git checkout develop
 mkdir build
 cd build
-cmake .. -DBUILD_JNI_ONLY=ON
+cmake ..
 make -j
 ```
-
-> [!NOTE]
-> The BUILD_JNI_ONLY flag does not exist on Producer-CPP versions 3.4.2 and earlier. For that, you can do `cmake .. -DBUILD_DEPENDENCIES=OFF -DBUILD_JNI=ON`. You will need `log4cplus` installed for that since it builds both the CPP Producer code and the JNI.
 
 You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI.extension`, where `extension` is either `dylib` on Mac or `so` on Linux.
 
@@ -38,12 +33,12 @@ You can find the output JNI in the `build` folder. It will be called `libKinesis
 Open a Developer Command Prompt for Visual Studio and run the following commands:
 
 ```sh
-git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp.git producer
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java.git producer
 mv producer C:/
 cd C:/producer
 mkdir build
 cd build
-cmake .. -DBUILD_JNI_ONLY=ON -G "Visual Studio 17 2022"
+cmake .. -G "Visual Studio 17 2022"
 cmake --build . --config Release
 ```
 
@@ -158,3 +153,6 @@ If you have a Mac with Apple Silicon chip, the JNI used should look like:
 file libKinesisVideoProducerJNI.dylib
 libKinesisVideoProducerJNI.dylib: Mach-O 64-bit dynamically linked shared library arm64
 ```
+
+> [!Note]
+> The JNI used to be part of https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-cpp prior to version 3.5.0.
