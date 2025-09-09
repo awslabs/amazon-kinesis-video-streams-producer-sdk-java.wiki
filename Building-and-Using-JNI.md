@@ -17,7 +17,7 @@ You will need to make sure you have the following installed on your system:
 If you have a compiler toolchain installed (e.g., GCC or Clang), build with:
 
 ```sh
-git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java
+git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java.git
 cd amazon-kinesis-video-streams-producer-sdk-java
 git checkout develop
 mkdir build
@@ -38,6 +38,7 @@ Open a Developer Command Prompt for Visual Studio and run the following commands
 git clone https://github.com/awslabs/amazon-kinesis-video-streams-producer-sdk-java.git producer
 mv producer C:/
 cd C:/producer
+git checkout develop
 mkdir build
 cd build
 cmake .. -G "Visual Studio 17 2022"
