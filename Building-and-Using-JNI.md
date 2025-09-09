@@ -6,7 +6,7 @@ Note that libraries are platform dependent. If your target machine uses a differ
 
 The JNI has dependencies:
 - [Java](https://docs.aws.amazon.com/corretto/) (please make sure `JAVA_HOME` path is set correctly!)
-- [PIC](https://github.com/awslabs/amazon-kinesis-video-streams-pic)
+- [PIC](https://github.com/awslabs/amazon-kinesis-video-streams-pic) -- this dependency gets built automatically in the `dependency` folder as part of the CMake build process.
 
 You will need to make sure you have the following installed on your system:
 - git
@@ -26,7 +26,9 @@ cmake ..
 make -j
 ```
 
-You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI.extension`, where `extension` is either `dylib` on Mac or `so` on Linux.
+You can find the output JNI in the `build` folder. It will be called `libKinesisVideoProducerJNI.extension`, where `extension` is either `dylib` on Mac or `so` on Linux. 
+
+The PIC dependency will be located in the `dependency` folder. Its file path relative to the `build` directory is `../dependency/`.
 
 ### Building on Windows
 
